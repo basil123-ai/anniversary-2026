@@ -42,6 +42,115 @@ body[data-mood="letter"] {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+body.locked {
+  overflow: hidden;
+}
+body.locked .topbar,
+body.locked .progress,
+body.locked main,
+body.locked .site-footer {
+  visibility: hidden;
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(240, 201, 196, 0.7), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(196, 164, 132, 0.35), transparent 40%),
+    var(--cream);
+}
+.lock-screen.unlocked {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+.lock-card {
+  width: min(92vw, 420px);
+  text-align: center;
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 40px 28px 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(196, 164, 132, 0.28);
+}
+.lock-heart {
+  font-size: 2.4rem;
+  color: var(--rose);
+  line-height: 1;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.lock-card h1 {
+  font-family: var(--serif);
+  font-size: 3rem;
+  margin: 0 0 8px;
+}
+.lock-note, .lock-hint {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.lock-card form {
+  display: grid;
+  gap: 12px;
+}
+.lock-card input {
+  width: 100%;
+  border: 1px solid rgba(157, 79, 92, 0.28);
+  background: #fff;
+  border-radius: 999px;
+  padding: 14px 18px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.lock-card input:focus {
+  outline: 2px solid var(--blush);
+  border-color: var(--rose);
+}
+.lock-card button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--rose);
+  color: white;
+  font-family: var(--sans);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lock-error {
+  color: var(--rose-deep);
+  margin: 12px 0 0;
+}
+.lock-card.shake {
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
 .paper-grain {
   pointer-events: none;
   position: fixed;
@@ -464,5 +573,5 @@ blockquote {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .chapter, .reveal, .floater { animation: none; transition: none; opacity: 1; transform: none; }
+  .chapter, .reveal, .floater, .lock-heart, .lock-card { animation: none; transition: none; opacity: 1; transform: none; }
 }

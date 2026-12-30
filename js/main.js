@@ -4,6 +4,57 @@ const musicBtn = document.getElementById("musicBtn");
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const floaters = document.querySelector(".floaters");
+const lockScreen = document.getElementById("lockScreen");
+const lockForm = document.getElementById("lockForm");
+const lockInput = document.getElementById("lockInput");
+const lockError = document.getElementById("lockError");
+const lockCard = document.querySelector(".lock-card");
+const STORY_KEY = "0808";
+
+function digitsOnly(value) {
+  return value.replace(/\D/g, "").slice(0, 4);
+}
+
+function formatDateKey(value) {
+  const digits = digitsOnly(value);
+  if (digits.length <= 2) return digits;
+  return digits.slice(0, 2) + "/" + digits.slice(2);
+}
+
+function unlockStory() {
+  document.body.classList.remove("locked");
+  lockScreen.classList.add("unlocked");
+  sessionStorage.setItem("our2026Unlocked", "yes");
+  window.setTimeout(() => {
+    lockScreen.hidden = true;
+    revealVisible();
+  }, 700);
+}
+
+if (sessionStorage.getItem("our2026Unlocked") === "yes") {
+  document.body.classList.remove("locked");
+  lockScreen.hidden = true;
+} else {
+  lockInput.focus();
+}
+
+lockInput.addEventListener("input", () => {
+  lockInput.value = formatDateKey(lockInput.value);
+  lockError.hidden = true;
+});
+
+lockForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (digitsOnly(lockInput.value) === STORY_KEY) {
+    unlockStory();
+    return;
+  }
+  lockError.hidden = false;
+  lockCard.classList.remove("shake");
+  void lockCard.offsetWidth;
+  lockCard.classList.add("shake");
+  lockInput.select();
+});
 
 const observer = new IntersectionObserver(
   (entries) => {

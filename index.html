@@ -11,7 +11,31 @@
   <link rel="stylesheet" href="css/styles.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body data-mood="opening">
+<body data-mood="opening" class="locked">
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-heart" aria-hidden="true">♡</div>
+      <p class="hand">For your eyes only</p>
+      <h1>Our 2026</h1>
+      <p class="lock-note">A little date, just for us. Enter it to open the year.</p>
+      <form id="lockForm" autocomplete="off">
+        <label class="sr-only" for="lockInput">Enter the date as day and month</label>
+        <input
+          id="lockInput"
+          name="datekey"
+          type="text"
+          inputmode="numeric"
+          maxlength="5"
+          placeholder="dd/MM"
+          aria-describedby="lockHint"
+        />
+        <button type="submit">Open our story</button>
+      </form>
+      <p class="lock-hint" id="lockHint">dd/MM</p>
+      <p class="lock-error" id="lockError" hidden>That date doesn’t open this page. Try again, love.</p>
+    </div>
+  </div>
+
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="floaters" aria-hidden="true"></div>
 
